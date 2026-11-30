@@ -1055,7 +1055,7 @@ const BASE = [
     ['Amarelo manteiga xadrez', [[F('mykonos-amarelo-xadrez-frente'),'Aura','frente'],[F('mykonos-amarelo-xadrez-costas'),'Aura','costas'],[F('mykonos-amarelo-xadrez-2'),'Aura']]],
   ]},
   { id:'mykonos-pedra-mistica', nome:'Mykonos Pedra Mística', grupo:'aro', pix:90, cartao:98, sug:[189,229], capa:F('mykonos-mistica-expresso-frente'), cores:[
-    ['Off white noronha', [[F('mykonos-mistica-off-white-noronha-frente'),'Aura','frente'],[F('mykonos-mistica-off-white-noronha-costas'),'Aura','costas']]], ['Areia solar', [[F('mykonos-mistica-areia-solar-frente'),'Aura','frente'],[F('mykonos-mistica-areia-solar-costas'),'Aura','costas'],[F('mykonos-mistica-areia-solar-lado'),'Aura','lado']]], ['Expresso', [[F('mykonos-mistica-expresso-frente'),'Aura','frente'],[F('mykonos-mistica-expresso-costas'),'Aura','costas'],[F('mykonos-mistica-expresso-2'),'Aura']]],
+    ['Off white crepinho', [[F('mykonos-mistica-off-white-noronha-frente'),'Aura','frente'],[F('mykonos-mistica-off-white-noronha-costas'),'Aura','costas']]], ['Areia solar', [[F('mykonos-mistica-areia-solar-frente'),'Aura','frente'],[F('mykonos-mistica-areia-solar-costas'),'Aura','costas'],[F('mykonos-mistica-areia-solar-lado'),'Aura','lado']]], ['Expresso', [[F('mykonos-mistica-expresso-frente'),'Aura','frente'],[F('mykonos-mistica-expresso-costas'),'Aura','costas'],[F('mykonos-mistica-expresso-2'),'Aura']]],
   ]},
   { id:'maldivas', nome:'Maldivas', grupo:'aro', tag:'Best-seller', capa:F('maldivas-preto-crepinho-frente'), pix:90, cartao:98, sug:[189,229], cores:[
     ['Marrom crepinho', [[F('maldivas-marrom-crepinho-frente'),null,'frente'],[F('maldivas-marrom-crepinho-costas'),null,'costas'],[F('maldivas-marrom-crepinho-2')]]], ['Preto crepinho', [[F('maldivas-preto-crepinho-frente'),null,'frente'],[F('maldivas-preto-crepinho-2')],[F('maldivas-preto-crepinho-3')],[F('maldivas-preto-crepinho-4')]]], ['Off white crepinho', [[F('maldivas-off-white-crepinho-frente'),null,'frente'],[F('maldivas-off-white-crepinho-lado'),null,'lado'],[F('maldivas-off-white-crepinho-2')],[F('maldivas-off-white-crepinho-3')],[F('maldivas-off-white-crepinho-4')]]], ['Verde esmeralda', [[F('maldivas-verde-esmeralda-frente'),null,'frente'],[F('maldivas-verde-esmeralda-costas'),null,'costas'],[F('maldivas-verde-esmeralda-2')]]],
@@ -1190,6 +1190,7 @@ const KEY = 'oceamo-atacado-v2';
 let state = { itens:[], pagamento:'pix', parcelas:3, dados:{} };
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (s && Array.isArray(s.itens)) s.itens.forEach(i => { if (i.mid === 'mykonos-pedra-mistica' && i.cor === 'Off white noronha') i.cor = 'Off white crepinho'; }); // nome antigo da cor
   if (s && Array.isArray(s.itens)) state = { ...state, ...s, itens: s.itens.filter(i => M(i.mid) && corDe(M(i.mid), i.cor)).map(i => ({ ...i, calc: calcFixa(M(i.mid)) || corFixa(M(i.mid), i.cor) || i.calc })).filter(i => i.calc === PROPRIA || calcsDaCor(M(i.mid), i.cor).includes(i.calc) || calcFixa(M(i.mid)) === i.calc).filter(i => i.calc === PROPRIA || CALCINHAS.includes(i.calc)) };
 } catch (e) {}
 function salvar(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
