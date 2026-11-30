@@ -1862,6 +1862,17 @@ function gerarOrcamento(){
   prepararEnvio();
 }
 $('#btnPDF').addEventListener('click', entregarPDF);
+/* ---------- link direto para um modelo: atacado.useoceamo.com.br/#capri ou #capri/vinho ---------- */
+const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function abrirPorLink(){
+  const [mid, c] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const m = MODELOS.find(x => x.id === mid); if (!m) return;
+  const cor = c ? m.cores.find(k => slug(k.nome) === slug(c)) : null;
+  abrirPainel(m.id, cor ? { cor:cor.nome } : {});
+}
+window.addEventListener('hashchange', abrirPorLink);
+setTimeout(abrirPorLink, 50);
+
 /* ---------- acesso aos preços ---------- */
 function temAcesso(){
   try { if (JSON.parse(localStorage.getItem('oceamo-acesso') || 'null')) return true; } catch (e) {}
