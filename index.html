@@ -711,7 +711,7 @@ h1,h2,h3{text-wrap:balance}
   </section>
 
   <section class="wrap regras" id="como-funciona" aria-label="Como funciona o atacado">
-    <div class="regra"><h2>Pedido mínimo de 12 conjuntos</h2><p>Combine modelos, cores e tamanhos como preferir para montar a sua grade. Vendemos somente o conjunto completo, sem peças avulsas.</p></div>
+    <div class="regra"><h2>Pedido mínimo de 12 conjuntos</h2><p>Combine modelos, cores e tamanhos como preferir para montar a sua grade.</p></div>
     <div class="regra"><h2>Excelente margem para revenda</h2><p>Preços de atacado reais, com espaço de lucro para você precificar com segurança e fazer o seu negócio crescer.</p></div>
     <div class="regra"><h2>Tamanhos do P ao GG</h2><p>Tops com aro (Mykonos, Maldivas, Amalfi e Aurora) vão do P ao G. Top e calcinha podem ser de tamanhos diferentes.</p></div>
     <div class="regra"><h2>Pronto para a sua marca</h2><p>As peças seguem sem etiqueta de marca, apenas com etiqueta de tamanho.</p></div>
@@ -737,7 +737,7 @@ h1,h2,h3{text-wrap:balance}
   </section>
 
   <section class="wrap aviso" aria-label="Importante">
-    <p>Não vendemos peças avulsas no atacado (só top ou só calcinha), apenas o conjunto completo. Saídas de praia, saias, vestidos e calças também não fazem parte do atacado.</p>
+    <p>Saídas de praia, saias, vestidos e calças não fazem parte do atacado.</p>
     <small>Não autorizamos o uso das fotos e vídeos da Oceamo.</small>
   </section>
 </main>
@@ -2085,7 +2085,7 @@ const I18N = {
   'Combinando modelos, cores e tamanhos': ['Mix and match styles, colors and sizes', 'Combinando modelos, colores y tallas'],
   'Pedido mínimo de 12 conjuntos, combinando modelos, cores e tamanhos.': ['12-set minimum order, mixing styles, colors and sizes.', 'Pedido mínimo de 12 conjuntos, combinando modelos, colores y tallas.'],
   'Pedido mínimo de 12 conjuntos': ['12-set minimum order', 'Pedido mínimo de 12 conjuntos'],
-  'Combine modelos, cores e tamanhos como preferir para montar a sua grade. Vendemos somente o conjunto completo, sem peças avulsas. Vendemos somente o conjunto completo, sem peças avulsas.': ['Mix and match styles, colors and sizes to build your assortment. We sell complete sets only, no separate pieces.', 'Combina modelos, colores y tallas como prefieras para armar tu surtido. Vendemos solo el conjunto completo, sin piezas sueltas.'],
+  'Combine modelos, cores e tamanhos como preferir para montar a sua grade.': ['Mix and match styles, colors and sizes to build your assortment.', 'Combina modelos, colores y tallas como prefieras para armar tu surtido.'],
   'Excelente margem para revenda': ['Excellent resale margin', 'Excelente margen de reventa'],
   'Preços de atacado reais, com espaço de lucro para você precificar com segurança e fazer o seu negócio crescer.': ['True wholesale prices, with room for profit so you can set your prices with confidence and grow your business.', 'Precios mayoristas reales, con margen de ganancia para que fijes tus precios con seguridad y hagas crecer tu negocio.'],
   'Calcinha, cor e tamanho são de escolha livre, sem nenhum custo adicional.': ['Bottom, color and size are your choice, at no extra cost.', 'Panty, color y talla son de libre elección, sin ningún costo adicional.'],
@@ -2104,7 +2104,7 @@ const I18N = {
   'Limpar': ['Clear', 'Quitar'],
   'Ver todas as cores': ['See all colors', 'Ver todos los colores'],
   'Importante': ['Important', 'Importante'],
-  'Não vendemos peças avulsas no atacado (só top ou só calcinha), apenas o conjunto completo. Saídas de praia, saias, vestidos e calças também não fazem parte do atacado.': ['We don’t sell separate pieces wholesale (top only or bottom only), only complete sets. Cover-ups, skirts, dresses and pants are not part of the wholesale line either.', 'No vendemos piezas sueltas al por mayor (solo top o solo bombacha), solo el conjunto completo. Salidas de playa, faldas, vestidos y pantalones tampoco forman parte del mayorista.'],
+  'Saídas de praia, saias, vestidos e calças não fazem parte do atacado.': ['Cover-ups, skirts, dresses and pants are not part of the wholesale line.', 'Salidas de playa, faldas, vestidos y pantalones no forman parte del mayorista.'],
   'Não autorizamos o uso das fotos e vídeos da Oceamo.': ['Use of Oceamo photos and videos is not authorized.', 'No autorizamos el uso de las fotos y videos de Oceamo.'],
   'Tops sem aro': ['Tops without underwire', 'Tops sin aro'],
   'Tops com aro': ['Underwire tops', 'Tops con aro'],
@@ -2417,6 +2417,7 @@ const I18N_RX = [
   [rx('(.+) e mais (\\d+)'), (c, n) => trDe(I18N_COR, c) ? (EN() ? `${C(c)} and ${n} more` : `${C(c)} y ${n} más`) : null],
   [rx('(\\d+) (cor|cores)(\\*?)'), (n, _, a) => (EN() ? `${n} ${+n === 1 ? 'color' : 'colors'}` : `${n} ${+n === 1 ? 'color' : 'colores'}`) + a],
   [rx('(\\d+) (cor|cores) · monte na sua cor'), (n) => EN() ? `${n} colors · or your color` : `${n} colores · o en tu color`],
+  [rx('(.+), (\\d+ cores?)\\. Ver cores e montar o pedido'), (m, nc) => EN() ? `${m}, ${T(nc)}. See colors and build your order` : `${m}, ${T(nc)}. Ver colores y armar el pedido`],
   [rx('(.+), (\\d+ cores?), (' + DIN + ') no Pix\\. Ver cores e montar o pedido'), (m, nc, v) => EN() ? `${m}, ${T(nc)}, ${v} with Pix. See colors and build your order` : `${m}, ${T(nc)}, ${v} con Pix. Ver colores y armar el pedido`],
   [rx('Nenhum modelo( com aro| sem aro)? na cor (.+)\\.'), (g, c) => EN() ? `No styles${g ? (g.includes('com') ? ' with underwire' : ' without underwire') : ''} in ${C(c)}.` : `Ningún modelo${g ? (g.includes('com') ? ' con aro' : ' sin aro') : ''} en el color ${C(c)}.`],
   [rx('(\\d+) (modelo|modelos)'), (n) => EN() ? `${n} ${+n === 1 ? 'style' : 'styles'}` : `${n} ${+n === 1 ? 'modelo' : 'modelos'}`],
