@@ -188,6 +188,11 @@ h1,h2,h3{text-wrap:balance}
 .card-cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:999px;background:var(--caramelo-esc);color:var(--areia);font-size:.86rem;font-weight:500;letter-spacing:.02em;transition:background .2s ease}
 .card-cta svg{width:16px;height:16px}
 .card:hover .card-cta,.card:focus-visible .card-cta{background:var(--cacau)}
+.card-agil{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:500;color:var(--ok);letter-spacing:.01em}
+.card-agil svg{width:14px;height:14px;flex:none}
+.pn-grade{margin:12px 0 0;display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:4px;background:rgba(74,107,74,.08);color:var(--ok);font-size:.84rem;line-height:1.45}
+.pn-grade svg{width:16px;height:16px;flex:none;margin-top:2px}
+.g-sug-mot{margin:-4px 0 10px;font-size:.84rem;color:var(--suave)}
 .card-nome{font-family:var(--luxo);font-weight:600;font-size:1.5rem;line-height:1.1;letter-spacing:.01em;color:var(--cacau)}
 .card-nota{font-family:var(--luxo);font-style:italic;font-size:1rem;color:var(--ouro)}
 .card-precos{display:flex;align-items:flex-end;gap:16px;margin-top:6px;padding-top:10px;border-top:1px solid var(--fio)}
@@ -906,6 +911,7 @@ h1,h2,h3{text-wrap:balance}
           <p class="meio-fio" id="pnMeioFio">Todas as calcinhas têm a parte de trás no padrão meio fio.</p>
           <div class="pn-rot" style="margin-top:28px"><h3>Tamanhos e quantidades</h3><button class="lnk" type="button" id="btnMedidas">Guia de medidas</button></div>
           <div id="pnTam"></div>
+          <p class="pn-grade" id="pnGrade" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><span>Dica: incluir mais tamanhos nesta mesma cor (grade fechada) deixa a produção mais ágil e o seu pedido fica pronto antes.</span></p>
           <label class="dif" for="pnDif"><input type="checkbox" id="pnDif">Top e calcinha em tamanhos diferentes</label>
           <div class="campo c6 pn-obs"><label for="pnObs">Observação (opcional)</label><textarea id="pnObs" rows="2" maxlength="300"></textarea></div>
         </div>
@@ -1222,6 +1228,7 @@ function cardHTML(m, larga){
     <span class="card-txt">
       <span class="card-nome">${esc(m.nome)}</span>
       ${m.nota ? `<span class="card-nota">${esc(m.nota)}</span>` : ''}
+      ${m.grupo === 'sem' ? `<span class="card-agil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>Produção mais ágil</span>` : ''}
       <span class="card-precos"><span class="pv pix"><small>Pix</small><b>${reais(m.pix)}</b></span><span class="pv cartao"><small>Cartão</small><b>${reais(m.cartao)}</b></span></span>
       <span class="card-cores"><span class="dots" aria-hidden="true">${dots}</span>${ui.cor ? `${esc(ui.cor)} e mais ${n - 1}` : SO_CORES_PROPRIAS.includes(m.id) ? `${nc}*` : `${nc} · monte na sua cor`}</span>
       <span class="card-sug"><small>Sugestão de venda</small><b>R$ ${m.sug[0]} a ${m.sug[1]}</b></span>
@@ -1391,6 +1398,7 @@ function renderTams(){
 }
 function renderRodape(){
   const m = M(pn.mid), n = soma(pn.tam);
+  { const tamsUsados = new Set(Object.entries(pn.tam).filter(([, v]) => v > 0).map(([k]) => k.split('|')[0])); $('#pnGrade').hidden = !(pn.cor && n > 0 && tamsUsados.size === 1 && topsDe(m).length > 1); }
   $('#pnQtd').textContent = n ? `${pecas(n)} nesta seleção` : 'Preço por conjunto';
   $('#pnSub').textContent = n ? `${brl(n * m.pix)} no Pix` : `${reais(m.pix)} no Pix`;
 }
@@ -1501,7 +1509,7 @@ function sugestoesSemAro(){
   const sem = MODELOS.filter(m => m.grupo === 'sem');
   const lista = [...sem.filter(m => !doModelo(m.id)), ...sem.filter(m => doModelo(m.id))].slice(0, 6);
   if (!lista.length) return '';
-  return `<section class="g-sug" aria-labelledby="gSugTit"><h3 id="gSugTit">Complete com tops sem aro</h3>
+  return `<section class="g-sug" aria-labelledby="gSugTit"><h3 id="gSugTit">Complete com conjuntos sem aro</h3><p class="g-sug-mot">Os conjuntos sem aro têm produção mais ágil e ajudam o seu pedido a ficar pronto antes.</p>
     <div class="g-sug-lista">${lista.map(m => `<button class="g-sug-it" type="button" data-sug="${m.id}" aria-label="${esc(m.nome)}, ${reais(m.pix)} no Pix. Ver cores">
       <span class="g-sug-img"><img src="${capaDe(m)}" alt="" loading="lazy"></span>
       <span class="g-sug-nome">${esc(m.nome)}</span><span class="g-sug-p num">${reais(m.pix)} no Pix</span></button>`).join('')}</div></section>`;
@@ -2221,6 +2229,10 @@ const I18N = {
   'Total dos produtos': ['Products total', 'Total de los productos'],
   'Observações': ['Notes', 'Observaciones'],
   'Condições': ['Terms', 'Condiciones'],
+  'Produção mais ágil': ['Faster production', 'Producción más ágil'],
+  'Dica: incluir mais tamanhos nesta mesma cor (grade fechada) deixa a produção mais ágil e o seu pedido fica pronto antes.': ['Tip: adding more sizes in this same color (a full size run) speeds up production and your order is ready sooner.', 'Consejo: agregar más tallas en este mismo color (curva completa) agiliza la producción y tu pedido queda listo antes.'],
+  'Complete com conjuntos sem aro': ['Add some non-underwire sets', 'Completa con conjuntos sin aro'],
+  'Os conjuntos sem aro têm produção mais ágil e ajudam o seu pedido a ficar pronto antes.': ['Non-underwire sets are faster to produce and help your order be ready sooner.', 'Los conjuntos sin aro tienen una producción más ágil y ayudan a que tu pedido esté listo antes.'],
   'não vendemos peças avulsas no atacado (só top ou só calcinha), apenas o conjunto completo;': ['we don’t sell separate pieces wholesale (top only or bottom only), only complete sets;', 'no vendemos piezas sueltas al por mayor (solo top o solo bombacha), solo el conjunto completo;'],
   'Somente conjuntos:': ['Complete sets only:', 'Solo conjuntos:'],
   'Preços exclusivos para revendedoras. Siga @useoceamo no Instagram para ver os valores.': ['Wholesale prices are for resellers only. Follow @useoceamo on Instagram to see them.', 'Precios exclusivos para revendedoras. Sigue a @useoceamo en Instagram para ver los valores.'],
