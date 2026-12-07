@@ -188,12 +188,11 @@ h1,h2,h3{text-wrap:balance}
 .card-cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:999px;background:var(--caramelo-esc);color:var(--areia);font-size:.86rem;font-weight:500;letter-spacing:.02em;transition:background .2s ease}
 .card-cta svg{width:16px;height:16px}
 .card:hover .card-cta,.card:focus-visible .card-cta{background:var(--cacau)}
-.selo-agil{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;background:rgba(52,78,46,.86);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#fff;font-size:.74rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.selo-agil svg{width:15px;height:15px;flex:none}
-.card-foto .selo-agil~.no-ped,.card-foto .no-ped:has(~.selo-agil){bottom:42px}
+.card-agil{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:rgba(74,106,64,.12);color:var(--ok);font-size:.78rem;font-weight:600;letter-spacing:.01em}
+.card-agil svg{width:15px;height:15px;flex:none}
 .pn-agil{display:inline-flex;align-items:center;gap:7px;margin:8px 0 0;padding:6px 12px;border-radius:999px;background:var(--ok);color:#fff;font-size:.78rem;font-weight:500;letter-spacing:.04em}
 .pn-agil svg{width:15px;height:15px;flex:none}
-@media (max-width:760px){.selo-agil{font-size:.6rem;letter-spacing:.05em;gap:5px;padding:7px 6px}.selo-agil svg{width:13px;height:13px}.card-foto .no-ped:has(~.selo-agil){bottom:36px}}
+@media (max-width:760px){.card-agil{font-size:.7rem;padding:3px 8px 3px 6px;gap:4px}.card-agil svg{width:13px;height:13px}}
 .pn-grade{margin:12px 0 0;display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:4px;background:rgba(74,107,74,.08);color:var(--ok);font-size:.84rem;line-height:1.45}
 .pn-grade svg{width:16px;height:16px;flex:none;margin-top:2px}
 .g-sug-cab{display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -1232,10 +1231,11 @@ function cardHTML(m, larga){
   const dots = ordem.slice(0, 7).map((c, i) => `<span class="dot${ui.cor && i === 0 ? ' marcado' : ''}" style="${amostra(c.nome, .7)}"></span>`).join('');
   const n = m.cores.length, nc = `${n} ${n > 1 ? 'cores' : 'cor'}`;
   return `<div class="card${larga ? ' larga' : ''}" role="button" tabindex="0" data-mid="${m.id}" aria-label="${esc(m.nome)}, ${nc}${temAcesso() ? `, ${reais(m.pix)} no Pix` : ''}. Ver cores e montar o pedido">
-    <span class="card-foto"><img src="${src}" alt="" decoding="async">${alt ? `<img class="alt" src="${alt}" alt="" loading="lazy">` : ''}${tag}${ped}${m.grupo === 'sem' ? `<span class="selo-agil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>Produção mais ágil</span>` : ''}</span>
+    <span class="card-foto"><img src="${src}" alt="" decoding="async">${alt ? `<img class="alt" src="${alt}" alt="" loading="lazy">` : ''}${tag}${ped}</span>
     <span class="card-txt">
       <span class="card-nome">${esc(m.nome)}</span>
       ${m.nota ? `<span class="card-nota">${esc(m.nota)}</span>` : ''}
+      ${m.grupo === 'sem' ? `<span class="card-agil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>Produção mais ágil</span>` : ''}
       <span class="card-precos"><span class="pv pix"><small>Pix</small><b>${reais(m.pix)}</b></span><span class="pv cartao"><small>Cartão</small><b>${reais(m.cartao)}</b></span></span>
       <span class="card-cores"><span class="dots" aria-hidden="true">${dots}</span>${ui.cor ? `${esc(ui.cor)} e mais ${n - 1}` : SO_CORES_PROPRIAS.includes(m.id) ? `${nc}*` : `${nc} · monte na sua cor`}</span>
       <span class="card-sug"><small>Sugestão de venda</small><b>R$ ${m.sug[0]} a ${m.sug[1]}</b></span>
