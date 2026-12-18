@@ -1892,7 +1892,9 @@ window.addEventListener('hashchange', abrirPorLink);
 setTimeout(abrirPorLink, 50);
 
 /* ---------- acesso aos preços ---------- */
+const BLOQUEIO_PRECOS = false;   // true = preços borrados até seguir o Instagram e informar o @
 function temAcesso(){
+  if (!BLOQUEIO_PRECOS) return true;
   try { if (JSON.parse(localStorage.getItem('oceamo-acesso') || 'null')) return true; } catch (e) {}
   return state.itens.length > 0;   // quem já tinha pedido em andamento continua vendo
 }
