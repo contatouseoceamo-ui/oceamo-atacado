@@ -1713,6 +1713,9 @@ function gradePDF(tam){
     const [t, c] = k.split('|'); return t === c ? `${q}${t}` : `${q} top ${t}/calcinha ${c}`;
   }).join(' ');
 }
+// nomenclatura padronizada para a produção (PDF e texto do WhatsApp)
+const PEDRAS_MISTICAS = { 'aura-signature': ['Off white crepinho', 'Expresso', 'Areia solar'] };
+const extraNome = l => (PEDRAS_MISTICAS[l.m.id] || []).includes(l.it.cor) ? ' com pedras místicas' : '';
 async function montarPDF(){
   await carregar(LIBS.jspdf); await carregar(LIBS.at);
   const doc = new window.jspdf.jsPDF({ unit:'mm', format:'a4' });
@@ -1724,7 +1727,7 @@ async function montarPDF(){
   doc.text(pdfTxt('Orçamento de atacado · Nº ' + nro).toUpperCase(), 14, 15.5, { charSpace:0.5 });
   doc.setFontSize(16); doc.setTextColor(43, 33, 26); doc.text(doc.splitTextToSize(pdfTxt(D.nome), W - 70)[0], 14, 23.5);
   doc.setFontSize(9); doc.setTextColor(110, 100, 90); doc.text(pdfTxt('Data: ' + data), 14, 29.5);
-  const body = linhas.map(l => [pdfTxt(`Conjunto ${l.m.nome}${l.it.calc === PROPRIA ? '' : ' com calcinha ' + l.it.calc.toLowerCase()} - ${l.it.cor}\n${gradePDF(l.it.tam)}${l.it.obs ? '\nObs.: ' + l.it.obs : ''}`), String(l.q), pdfTxt(brl(l.u)), pdfTxt(brl(l.sub))]);
+  const body = linhas.map(l => [pdfTxt(`Conjunto ${l.m.nome}${l.it.calc === PROPRIA ? '' : ' com calcinha ' + l.it.calc.toLowerCase()} - ${l.it.cor}${extraNome(l)}\n${gradePDF(l.it.tam)}${l.it.obs ? '\nObs.: ' + l.it.obs : ''}`), String(l.q), pdfTxt(brl(l.u)), pdfTxt(brl(l.sub))]);
   doc.autoTable({ theme:'plain', startY:36, head:[['DESCRIÇÃO', 'QNT', 'ATACADO', 'VALOR'].map(pdfTxt)], body,
     styles:{ font:'helvetica', fontSize:9, cellPadding:{ top:2.2, bottom:2.2, left:1.5, right:1.5 }, textColor:[43, 33, 26], valign:'top', overflow:'linebreak' },
     headStyles:{ fontSize:7.5, textColor:[140, 120, 100], fontStyle:'normal' }, margin:{ left:14, right:14, bottom:16 },
@@ -1869,7 +1872,7 @@ function gerarOrcamento(){
     '*Orçamento de atacado Oceamo*', `${nro}, ${orc.data}`, '',
     '*Cliente*', `Nome: ${D.nome}`, D.loja ? `Loja: ${D.loja}` : null, `WhatsApp: ${D.zap}`, D.email ? `E-mail: ${D.email}` : null, D.doc ? `${D.ext ? 'Documento' : 'CPF/CNPJ'}: ${D.doc}` : null, '',
     '*Itens*',
-    ...linhas.map((l, i) => `${i + 1}. ${l.m.nome}, cor ${l.it.cor}${l.it.calc === PROPRIA ? '' : ', calcinha ' + l.it.calc}\n   ${gradeTxt(l.it.tam)}${l.it.obs ? '\n   Obs.: ' + l.it.obs : ''}\n   ${pecas(l.q)} × ${brl(l.u)} = ${brl(l.sub)}`),
+    ...linhas.map((l, i) => `${i + 1}. ${l.m.nome}, cor ${l.it.cor}${extraNome(l)}${l.it.calc === PROPRIA ? '' : ', calcinha ' + l.it.calc}\n   ${gradeTxt(l.it.tam)}${l.it.obs ? '\n   Obs.: ' + l.it.obs : ''}\n   ${pecas(l.q)} × ${brl(l.u)} = ${brl(l.sub)}`),
     '', `Total de conjuntos: ${totalPecas()}`, `Pagamento: ${pagTxt}`, `*Total dos produtos: ${brl(tot)}*`, 'Frete: à parte, pago no dia do envio. Aguardo o prazo de produção e a simulação do frete (PAC e Sedex).', '',
     '*Entrega*', end1, end2, end3,
     D.obs ? `\nObservações: ${D.obs}` : null,
