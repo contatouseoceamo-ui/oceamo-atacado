@@ -1059,7 +1059,7 @@ const BASE = [
   { id:'mykonos', nome:'Mykonos', grupo:'aro', tag:'Best-seller', pix:85, cartao:95, sug:[179,219], capa:F('mykonos-poa-branco-sirena-frente'), cores:[
     ['Poá branco', [[F('mykonos-poa-branco-sirena-frente'),'Sirena','frente'],[F('mykonos-poa-branco-sirena-costas'),'Sirena','costas'],[F('mykonos-poa-branco-sirena-2'),'Sirena'],[F('mykonos-poa-branco-asa-frente'),'Asa delta','frente'],[F('mykonos-poa-branco-asa-costas'),'Asa delta','costas']]],
     ['Poá preto', [[F('mykonos-poa-preto-frente'),'Sirena','frente'],[F('mykonos-poa-preto-costas'),'Sirena','costas'],[F('mykonos-poa-preto-2'),'Sirena'],[F('mykonos-poa-preto-asa-frente'),'Asa delta','frente'],[F('mykonos-poa-preto-asa-costas'),'Asa delta','costas'],[F('mykonos-poa-preto-asa-2'),'Asa delta']]],
-    ['Poá marrom', [[F('mykonos-poa-marrom-asa-frente'),'Asa delta','frente'],[F('mykonos-poa-marrom-asa-costas'),'Asa delta','costas'],[F('mykonos-poa-marrom-asa-2'),'Asa delta'],[F('mykonos-poa-marrom-asa-3'),'Asa delta']]],
+   
     ['Verde esmeralda', [[F('mykonos-verde-esmeralda-frente'),'Sirena','frente'],[F('mykonos-verde-esmeralda-costas'),'Sirena','costas'],[F('mykonos-verde-esmeralda-2'),'Sirena']]],
     ['Marrom', [[F('mykonos-marrom'),'Sirena'],[F('mykonos-marrom-2'),'Asa delta']]],
     ['Vinho', [[F('mykonos-vinho-frente'),'Asa delta','frente'],[F('mykonos-vinho-costas'),'Asa delta','costas'],[F('mykonos-vinho-2'),'Asa delta']]],
@@ -1124,7 +1124,7 @@ const PALETA = {
 const MODELOS = BASE.map(m => ({ ...m, cores: m.cores.map(([nome, fotos = []]) => ({ nome, fotos: fotos.map(([src, calc, vista]) => ({ src, calc: calc || null, vista: vista || null })) })) }));
 /* Todas as cores da Oceamo: cada modelo também pode ser feito nas cores dos outros modelos.
    Para impedir uma cor num modelo, inclua em SEM_COR, ex.: 'luna': ['Onça solar'] */
-const SEM_COR = { amalfi:['Poá marrom'] }; // cores que o modelo não oferece nem por encomenda
+const SEM_COR = { amalfi:['Poá marrom'], mykonos:['Poá marrom'], aurora:['Poá marrom'] }; // cores que o modelo não oferece nem por encomenda
 /* Cores bicolores só aparecem nos modelos que já têm essa cor (não entram em "Monte na cor que preferir") */
 const BICOLOR = n => (PALETA[n] || {}).p === 'split';
 /* Conjuntos com pedras: as pedras são específicas de cada cor, então só saem nas cores do próprio modelo */
