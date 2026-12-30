@@ -239,6 +239,11 @@ h1,h2,h3{text-wrap:balance}
   padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .mbar-txt{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1;font-size:.86rem;color:var(--cacau)}
 .mbar .btn{min-height:42px;padding:0 20px}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(138,90,51,.55);transform:scale(1)}50%{transform:scale(1.04)}70%{box-shadow:0 0 0 12px rgba(138,90,51,0)}100%{box-shadow:0 0 0 0 rgba(138,90,51,0);transform:scale(1)}}
+.pulsa{animation:pulsa 1.8s ease-out infinite}
+@media (max-width:979px){.sacola.pulsa{animation:none}}
+@media (min-width:980px){.sacola.pulsa{background:var(--caramelo-esc);border-color:var(--caramelo-esc);color:#fff}}
+@media (prefers-reduced-motion:reduce){.pulsa{animation:none}}
 @media (min-width:980px){.mbar{display:none!important}}
 @media (max-width:979px){body.com-barra{padding-bottom:76px}}
 
@@ -1540,6 +1545,7 @@ function renderPedido(){
   $('#gPix').textContent = brl(totalEm('pix'));
   $('#gCartao').textContent = n ? `${brl(totalEm('cartao'))}, até 3x de ${brl(totalEm('cartao') / 3)}` : brl(0);
   $('#gContinuar').classList.toggle('bloq', !ok);
+  $('#gContinuar').classList.toggle('pulsa', ok); $('#gContinuar').textContent = ok ? 'Finalizar pedido' : 'Continuar';
   $('#gContinuar').setAttribute('aria-disabled', String(!ok));
 }
 function renderTopo(){
@@ -1553,6 +1559,10 @@ function renderBarra(){
   $('#mbarTxt').textContent = n >= MINIMO ? `${pecas(n)} no pedido` : `${n} de ${MINIMO} conjuntos`;
   $('#mbarFill').style.width = Math.min(100, n / MINIMO * 100) + '%';
   $('#mbarFill').parentElement.classList.toggle('ok', n >= MINIMO);
+  // pedido mínimo atingido: o botão vira "Finalizar pedido" e pulsa para chamar atenção
+  $('#mbarBtn').textContent = n >= MINIMO ? 'Finalizar pedido' : 'Ver pedido';
+  $('#mbarBtn').classList.toggle('pulsa', n >= MINIMO);
+  $('#btnPedido').classList.toggle('pulsa', n >= MINIMO);
 }
 function atualizar(){ renderTopo(); renderPedido(); renderBarra(); if (!$('#vDados').hidden) renderResumo(); }
 $('#gLinhas').addEventListener('click', e => {
@@ -2242,6 +2252,7 @@ const I18N = {
   'Total dos produtos': ['Products total', 'Total de los productos'],
   'Observações': ['Notes', 'Observaciones'],
   'Condições': ['Terms', 'Condiciones'],
+  'Finalizar pedido': ['Complete order', 'Finalizar pedido'],
   'Produção mais ágil: seu pedido fica pronto antes.': ['Faster production: your order is ready sooner.', 'Producción más ágil: tu pedido queda listo antes.'],
   'Produção mais ágil': ['Faster production', 'Producción más ágil'],
   'Dica: incluir mais tamanhos nesta mesma cor (grade fechada) deixa a produção mais ágil e o seu pedido fica pronto antes.': ['Tip: adding more sizes in this same color (a full size run) speeds up production and your order is ready sooner.', 'Consejo: agregar más tallas en este mismo color (curva completa) agiliza la producción y tu pedido queda listo antes.'],
